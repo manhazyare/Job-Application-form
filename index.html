@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        form > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        fieldset {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        fieldset:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        legend {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input[type="text"].valid,
+        input[type="email"].valid,
+        input[type="number"].valid,
+        input[type="date"].valid,
+        select.valid {
+            border-color: #4caf50;
+        }
+
+        input[type="text"].invalid,
+        input[type="email"].invalid,
+        input[type="number"].invalid {
+            border-color: #f44336;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .checkbox-container {
+            margin: 15px 0;
+        }
+
+        .checkbox-container > label:first-child {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container > div {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-container > div:hover {
+            background: #f5f5f5;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            accent-color: #667eea;
+        }
+
+        input[type="checkbox"] + label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .char-counter {
+            font-size: 12px;
+            color: #999;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="jobForm" action="#" method="post">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            ✓ Application submitted successfully!
+        </div>
+
+        <h1>Apply for a Position</h1>
+        <p>Fill in your details below to apply for a role. We will review your application and get back to you soon.</p>
+        
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label for="name">Full Name: *</label>
+            <input type="text" name="name" id="name" placeholder="Enter your full names" required>
+            <span class="error-message" id="nameError">Please enter your full name</span>
+            
+            <label for="email">Email: *</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+            <span class="error-message" id="emailError">Please enter a valid email</span>
+            
+            <label for="number">Phone Number: *</label>
+            <input type="number" name="number" id="number" placeholder="Enter your number" required>
+            <span class="error-message" id="numberError">Please enter a valid phone number</span>
+            
+            <label for="date">Date of Birth: *</label>
+            <input type="date" name="date" id="date" required>
+            <span class="error-message" id="dateError">Please select your date of birth</span>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Position Details</legend>
+            <label for="Position">Position You Are Applying For: *</label>
+            <select name="Position" id="Position" required>
+                <option value="" disabled selected>-- Select a Position --</option>
+                <option value="frontend">Front-End Developer</option>
+                <option value="BackEnd">Back-End Developer</option>
+                <option value="UI/UX">UI/UX Designer</option>
+                <option value="Pm">Project Manager</option>
+            </select>
+            <span class="error-message" id="positionError">Please select a position</span>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Skills</legend>
+            <div class="checkbox-container">
+                <label>Select Your Skills (choose all that apply): *</label>
+                <div>
+                    <input type="checkbox" id="skill-html" name="skills" value="html-css"> 
+                    <label for="skill-html">HTML/CSS</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-js" name="skills" value="javascript"> 
+                    <label for="skill-js">JavaScript</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-py" name="skills" value="python"> 
+                    <label for="skill-py">Python</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill-uiux" name="skills" value="ui-ux"> 
+                    <label for="skill-uiux">UI/UX Design</label>
+                </div>
+                <span class="error-message" id="skillsError">Please select at least one skill</span>
+            </div>
+            
+            <hr>
+            
+            <label for="other-skill">Suggest Another Skill:</label>
+            <input type="text" id="other-skill" name="other_skill_suggestion" list="suggested-skills" placeholder="Start typing or select from list...">
+            <datalist id="suggested-skills">
+                <option value="React"></option>
+                <option value="Node.js"></option>
+                <option value="Figma"></option>
+                <option value="Tailwind CSS"></option>
+            </datalist>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Availability</legend>
+            <label for="Start-date">Earliest Start Date: *</label>
+            <input type="date" name="start-date" id="Start-date" required>
+            <span class="error-message" id="startDateError">Please select your start date</span>
+        </fieldset>
+        
+        <button type="submit">Submit Application</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('jobForm');
+        const progressFill = document.getElementById('progressFill');
+        const successMessage = document.getElementById('successMessage');
+        
+        // All form inputs
+        const inputs = {
+            name: document.getElementById('name'),
+            email: document.getElementById('email'),
+            number: document.getElementById('number'),
+            date: document.getElementById('date'),
+            position: document.getElementById('Position'),
+            skills: document.querySelectorAll('input[name="skills"]'),
+            startDate: document.getElementById('Start-date')
+        };
+
+        // Error message elements
+        const errors = {
+            name: document.getElementById('nameError'),
+            email: document.getElementById('emailError'),
+            number: document.getElementById('numberError'),
+            date: document.getElementById('dateError'),
+            position: document.getElementById('positionError'),
+            skills: document.getElementById('skillsError'),
+            startDate: document.getElementById('startDateError')
+        };
+
+        // Calculate form completion progress
+        function updateProgress() {
+            let filledFields = 0;
+            let totalFields = 7; // name, email, number, date, position, skills, startDate
+
+            if (inputs.name.value.trim()) filledFields++;
+            if (inputs.email.value.trim()) filledFields++;
+            if (inputs.number.value.trim()) filledFields++;
+            if (inputs.date.value) filledFields++;
+            if (inputs.position.value) filledFields++;
+            if (Array.from(inputs.skills).some(cb => cb.checked)) filledFields++;
+            if (inputs.startDate.value) filledFields++;
+
+            const percentage = (filledFields / totalFields) * 100;
+            progressFill.style.width = percentage + '%';
+        }
+
+        // Real-time validation
+        inputs.name.addEventListener('input', function() {
+            if (this.value.trim().length >= 2) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                errors.name.style.display = 'none';
+            } else {
+                this.classList.remove('valid');
+            }
+            updateProgress();
+        });
+
+        inputs.email.addEventListener('input', function() {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailPattern.test(this.value)) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                errors.email.style.display = 'none';
+            } else {
+                this.classList.remove('valid');
+            }
+            updateProgress();
+        });
+
+        inputs.number.addEventListener('input', function() {
+            if (this.value.length >= 10) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                errors.number.style.display = 'none';
+            } else {
+                this.classList.remove('valid');
+            }
+            updateProgress();
+        });
+
+        inputs.date.addEventListener('change', function() {
+            if (this.value) {
+                this.classList.add('valid');
+                errors.date.style.display = 'none';
+            }
+            updateProgress();
+        });
+
+        inputs.position.addEventListener('change', function() {
+            if (this.value) {
+                this.classList.add('valid');
+                errors.position.style.display = 'none';
+            }
+            updateProgress();
+        });
+
+        inputs.skills.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const anyChecked = Array.from(inputs.skills).some(cb => cb.checked);
+                if (anyChecked) {
+                    errors.skills.style.display = 'none';
+                }
+                updateProgress();
+            });
+        });
+
+        inputs.startDate.addEventListener('change', function() {
+            if (this.value) {
+                this.classList.add('valid');
+                errors.startDate.style.display = 'none';
+            }
+            updateProgress();
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+
+            // Validate name
+            if (inputs.name.value.trim().length < 2) {
+                inputs.name.classList.add('invalid');
+                errors.name.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(inputs.email.value)) {
+                inputs.email.classList.add('invalid');
+                errors.email.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate phone
+            if (inputs.number.value.length < 10) {
+                inputs.number.classList.add('invalid');
+                errors.number.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate date of birth
+            if (!inputs.date.value) {
+                inputs.date.classList.add('invalid');
+                errors.date.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate position
+            if (!inputs.position.value) {
+                inputs.position.classList.add('invalid');
+                errors.position.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate skills
+            const anyChecked = Array.from(inputs.skills).some(cb => cb.checked);
+            if (!anyChecked) {
+                errors.skills.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate start date
+            if (!inputs.startDate.value) {
+                inputs.startDate.classList.add('invalid');
+                errors.startDate.style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    form.reset();
+                    progressFill.style.width = '0%';
+                    successMessage.style.display = 'none';
+                    
+                    // Remove validation classes
+                    document.querySelectorAll('.valid, .invalid').forEach(el => {
+                        el.classList.remove('valid', 'invalid');
+                    });
+                }, 2000);
+            } else {
+                // Scroll to first error
+                const firstError = document.querySelector('.invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Animate fieldsets on scroll
+        const fieldsets = document.querySelectorAll('fieldset');
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.5s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        fieldsets.forEach(fieldset => {
+            observer.observe(fieldset);
+        });
+    </script>
+</body>
+</html>
